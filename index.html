@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover" />
+<meta name="theme-color" content="#05010f" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<title>VÉRTIGO 3D · Carrera Estereoscópica</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2305010f'/%3E%3Ccircle cx='12' cy='16' r='4' fill='%235ff0ff'/%3E%3Ccircle cx='20' cy='16' r='4' fill='%23ff5cf0'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="style.css" />
+<script type="importmap">
+{
+  "imports": {
+    "three": "./vendor/three.module.min.js"
+  }
+}
+</script>
+</head>
+<body>
+
+<div id="rotate-overlay" class="overlay">
+  <div class="rotate-card">
+    <div class="rotate-icon">📱↻</div>
+    <p>Gira tu móvil en <strong>horizontal (apaisado)</strong> para jugar.</p>
+  </div>
+</div>
+
+<div id="menu-overlay" class="overlay">
+  <div class="menu-card menu-card--wide">
+    <h1>VÉRTIGO<span>3D</span></h1>
+
+    <div class="menu-columns">
+      <div class="menu-col">
+        <div class="convergence-demo">
+          <div class="dot-pair">
+            <span class="dot"></span>
+            <span class="dot"></span>
+          </div>
+          <p class="hint">Aleja el móvil y <strong>bizquea</strong> (cruza la mirada) hasta fundir estos dos puntos en <strong>uno solo</strong>. ¡Ese es tu enfoque 3D correcto!</p>
+        </div>
+
+        <ol class="instructions">
+          <li>Móvil en horizontal, lejos de la cara.</li>
+          <li>Cruza la mirada hasta fusionar la imagen en una con profundidad.</li>
+          <li>Arrastra el dedo para pilotar la nave.</li>
+          <li>Segundo dedo = <strong>turbo</strong>.</li>
+          <li>Cruza aros de turbo, esquiva obstáculos, 3 vueltas.</li>
+        </ol>
+      </div>
+
+      <div class="menu-col">
+        <div class="settings-row">
+          <label for="sep-slider">Intensidad 3D</label>
+          <input type="range" id="sep-slider" min="1" max="10" value="4" step="1" />
+        </div>
+        <div class="settings-row buttons-row">
+          <button id="swap-eyes-btn" class="ghost-btn">🔄 Intercambiar ojos</button>
+          <button id="mute-btn" class="ghost-btn">🔊 Sonido</button>
+        </div>
+
+        <button id="start-btn" class="start-btn">¡EMPEZAR CARRERA!</button>
+        <p class="best-time" id="best-time-label"></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="finish-overlay" class="overlay hidden">
+  <div class="menu-card">
+    <h1 class="finish-title">¡META!</h1>
+    <div id="finish-stats" class="finish-stats"></div>
+    <button id="restart-btn" class="start-btn">CORRER OTRA VEZ</button>
+  </div>
+</div>
+
+<div id="game-root">
+  <canvas id="stereo-canvas"></canvas>
+
+  <div id="hud-left" class="hud"></div>
+  <div id="hud-right" class="hud"></div>
+
+  <div id="divider"></div>
+
+  <button id="pause-btn" class="pause-btn hidden">⏸</button>
+</div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
